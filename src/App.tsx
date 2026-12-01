@@ -11,14 +11,16 @@ import MetricsPanel from './components/MetricsPanel';
 import SamplePanel from './components/SamplePanel';
 import CheckPanel from './components/CheckPanel';
 import ExportPanel from './components/ExportPanel';
+import ExchangePanel from './components/ExchangePanel';
 import * as model from './core/model';
 
-type Tab = 'metrics' | 'sample' | 'check' | 'export';
+type Tab = 'metrics' | 'sample' | 'check' | 'export' | 'exchange';
 
 const TABS: { key: Tab; label: string }[] = [
   { key: 'metrics', label: '度量/轮廓' },
   { key: 'sample', label: '样句' },
   { key: 'check', label: '自检' },
+  { key: 'exchange', label: '交换包' },
   { key: 'export', label: '导出' },
 ];
 
@@ -158,6 +160,7 @@ export default function App() {
             {tab === 'metrics' && <MetricsPanel wb={wb} />}
             {tab === 'sample' && <SamplePanel wb={wb} />}
             {tab === 'check' && <CheckPanel wb={wb} />}
+            {tab === 'exchange' && <ExchangePanel wb={wb} />}
             {tab === 'export' && <ExportPanel wb={wb} />}
           </div>
         </aside>

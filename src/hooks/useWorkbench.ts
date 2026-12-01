@@ -53,6 +53,8 @@ export interface Workbench {
   confirm: () => void;
   revert: () => void;
   addGlyph: (name: string) => void;
+  /** 直接加入一个现成字形（演示样字/交换热线用），并选中为草稿 */
+  addGlyphObject: (glyph: Glyph) => void;
   deleteGlyph: (id: string) => void;
   exportProject: () => void;
   importProject: (file: File) => void;
@@ -186,6 +188,16 @@ export function useWorkbench(): Workbench {
     [showToast],
   );
 
+  const addGlyphObject = useCallback(
+    (glyph: Glyph) => {
+      setProject((p) => ({ ...p, glyphs: [...p.glyphs, glyph], updatedAt: Date.now() }));
+      setSelectedId(glyph.id);
+      setDraft(newDraft(glyph));
+      showToast(`已载入演示字形 ${glyph.name}`);
+    },
+    [showToast],
+  );
+
   const deleteGlyph = useCallback(
     (id: string) => {
       const np = removeGlyph(project, id);
@@ -262,6 +274,7 @@ export function useWorkbench(): Workbench {
       confirm,
       revert,
       addGlyph,
+      addGlyphObject,
       deleteGlyph,
       exportProject,
       importProject,
@@ -289,6 +302,7 @@ export function useWorkbench(): Workbench {
       confirm,
       revert,
       addGlyph,
+      addGlyphObject,
       deleteGlyph,
       exportProject,
       importProject,

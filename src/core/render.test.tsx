@@ -7,8 +7,11 @@ import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import GlyphSvg from '../components/GlyphSvg';
 import SampleLine from '../components/SampleLine';
+import ExchangePanel from '../components/ExchangePanel';
 import { makeRing, makeSquare } from './samples';
 import { glyphPathData } from './svg';
+import type { Workbench } from '../hooks/useWorkbench';
+import { newDraft, createProject } from './project';
 
 describe('React 组件服务端渲染', () => {
   it('GlyphSvg 输出含 quadratic 路径与 nonzero 规则', () => {
@@ -36,5 +39,24 @@ describe('React 组件服务端渲染', () => {
     const html = renderToStaticMarkup(<GlyphSvg glyph={ring} />);
     // 两个 M（moveto）对应两个独立轮廓
     expect((html.match(/M /g) ?? []).length).toBe(2);
+  });
+
+  it('ExchangePanel 服务端渲染出交换包协议与状态文案', () => {
+    const ring = makeRing();
+    const project = createProject('t');
+    const wb = {
+      draft: newDraft(ring),
+      project,
+      selectedId: ring.id,
+      showToast: () => {},
+      addGlyphObject: () => {},
+    } as unknown as Workbench;
+    const html = renderToStaticMarkup(<ExchangePanel wb={wb} />);
+    expect(html).toContain('轮廓交换包');
+    expect(html).toContain('不输出任何设备指令');
+    // 环形在该参数下应显示“完成”
+    expect(html).toContain('完成');
+    // 段报告表头
+    expect(html).toContain('保守界');
   });
 });
